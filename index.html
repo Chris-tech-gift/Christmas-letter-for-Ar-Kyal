@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"
+<head> 
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merry Christmas Letter</title>
+
+<style>
+    :root {
+--red: #c92a3d;
+--green: #1f6f4a;
+--gold: #e6b85c;
+--cream: #fff9f2;
+--ink: #2c1d1a;
+    }
+    *{ box-sizing: border-box; }
+    body { 
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at top, #c92a3d, #fff9f2);
+        font-family: "Trebuchet MS" , system-ui, sans-serif;
+        color: var(--ink)
+        overflow hidden;
+        }
+        #snowCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        .card {
+            position: relative;
+            z-index: 2;
+            width: min(640px, 94vw);
+            background: var(--cream);
+            border: 7px solid var(--red);
+            border-radius: 22px;
+            padding: 36px 32px 40px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--green);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .tree {
+        font-size: 76px;
+        margin: 14px 0 6px;
+        transition: transform 0.25s ease;
+        }
+        h1 {
+            margin: 4px 0 8px;
+            color: var(--red);
+            font-size: 38px;
+        }
+        p {
+            margin: 0 0 18px;
+            line-height: 1.6;
+            color: #4a3531;
+            font-size: 18px;
+        }
+        .btns {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        button {
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .open-btn {background: var(--red); color: #fff; }
+        .wish-btn {background: var(--gold); color: #2b1b08}
+        .letter {
+            display: none;
+            margin-top: 16px;
+            padding: 20px;
+            border-radius: 12px;
+            background: #fff0e6;
+            border: 2px dashed var(--green);
+            font-size: 18px;
+            line-height: 1.7;
+        }
+</style>
+    </head>
+
+    <body>
+        <canvas id="snowCanvas"></canvas>
+
+        <main class="card">
+            <span class="badge">DECEMBER 25</span>
+            <div class="tree" id="tree">🎄</div>
+            <h1 id="heading">Merry Christmas, Hnin Htet Htet Wai!⭐️</h1>
+            <p id="summary">Warm wishes, cozy days, and a little gift waiting inside.</p>
+
+            <div class="btns">
+                <button class="open-btn" id="openBtn" type="button">Open Letter💌</button>
+                <button class="wish-btn" id="wishBtn" type="button">More Snow❄️</button>
+               
+            </div>
+            
+            <div class="letter" id="letter">
+                May this Christmas bring you peace, laughter, good health, and every happiness you deserve.✨🤍
+            </div>
+        </main>
+<audio id="bgm" src="song.mp3" loop preload="auto"></audio>
+        <script>
+            const canvas = document.getElementById("snowCanvas");
+            const ctx = canvas.getContext("2d");
+            let flakes = [];
+
+            function resize() 
+            {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener("resize", resize);
+            resize();
+
+            function addSnow(count = 70) {
+                for (let i = 0; i < count; i++) {
+                    flakes.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        r: 2 + Math.random() * 4,
+                        vy: 1 + Math.random() * 2.5,
+                        vx: (Math.random() - 0.5) * 1.2,
+                    });
+                }
+            }
+            addSnow(90);
+
+            (function loop() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+              ctx.save();
+ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+ctx.shadowColor = "rgba(180, 50, 70, 0.35)";
+ctx.shadowBlur = 4;
+
+for (const f of flakes) {
+  f.x += f.vx;
+  f.y += f.vy;
+
+  
+  if (f.y > canvas.height + 20) {
+    f.y = -15;
+    f.x = Math.random() * canvas.width;
+  }
+  if (f.x > canvas.width + 20) f.x = -15;
+  if (f.x < -20) f.x = canvas.width + 15;
+
+  ctx.beginPath();
+  ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+  ctx.fill();
+}
+ctx.restore();
+                    
+                if (flakes.length < 70) addSnow(15);
+                requestAnimationFrame(loop);
+            }) ();
+const bgm = document.getElementById("bgm");
+
+document.getElementById("openBtn").addEventListener("click", () => {
+const letter = document.getElementById("letter");
+const tree = document.getElementById("tree");
+if (letter) letter.style.display = "block";
+if (tree) tree.style.transform = "scale(1.15)";
+addSnow(60);
+
+if (bgm) {
+    bgm.volume = 0.5;
+    bgm.play().catch(() => {
+
+    });
+}
+});
+
+document.getElementById("wishBtn").addEventListener("click", () => {
+addSnow(80);
+});
+        </script>
+    </body>
+    </html>
